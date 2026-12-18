@@ -1,0 +1,11 @@
+# Teclado X68HE (USB 3151:502d): su interfaz 01 («X68HE System Control») trae ejes de cruceta (ABS_HAT0X/Y) y
+# udev la marca como mando (ID_INPUT_JOYSTICK=1). Por eso recibe la etiqueta «uaccess» y es el ÚNICO nodo del teclado
+# que el usuario puede abrir: Minecraft (Controlify/Controllable, SDL/GLFW) lo toma por un mando y la cámara tiembla.
+# Esta regla le quita SOLO el papel de mando a los nodos de este teclado que lo tengan. Las teclas no cambian: las
+# lee el sistema gráfico, no el juego directamente.
+#
+# El nombre «60-maguet-…» hace que corra justo después de 60-input-id.rules (que pone ID_INPUT_JOYSTICK) y antes de
+# 60-persistent-input (el enlace «event-joystick») y de 70-uaccess (el permiso). Tiene que quedar VACÍO, no «0»:
+# 70-uaccess.rules da el permiso con ENV{ID_INPUT_JOYSTICK}=="?*", y «0» también cumple esa condición.
+# 18-dic-2026, Claude Code para Enmanuel.
+SUBSYSTEM=="input", ATTRS{idVendor}=="3151", ATTRS{idProduct}=="502d", ENV{ID_INPUT_JOYSTICK}=="?*", ENV{ID_INPUT_JOYSTICK}=""
